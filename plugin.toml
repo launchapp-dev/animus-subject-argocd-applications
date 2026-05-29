@@ -1,0 +1,62 @@
+schema = "animus.plugin.v1"
+name = "animus-subject-argocd-applications"
+version = "0.1.0"
+plugin_kind = "subject_backend"
+description = "Argo CD applications subject backend plugin for Animus"
+protocol = "stdio"
+
+[binary]
+default = "animus-subject-argocd-applications"
+
+[capabilities]
+streaming = false
+progress = false
+cancellation = false
+methods = [
+  "subject/list",
+  "subject/get",
+  "subject/schema",
+  "subject/update",
+  "argocd.application/list",
+  "argocd.application/get",
+  "argocd.application/schema",
+  "argocd.application/update",
+  "health/check",
+]
+subject_kinds = ["argocd.application"]
+
+[[env]]
+key = "ARGOCD_SERVER_URL"
+description = "Argo CD server URL, for example https://argocd.example.com."
+required = true
+
+[[env]]
+key = "ARGOCD_TOKEN"
+description = "Argo CD bearer token."
+required = true
+sensitive = true
+
+[[env]]
+key = "ARGOCD_WEB_URL"
+description = "Optional Argo CD web URL. Defaults to ARGOCD_SERVER_URL."
+required = false
+
+[[env]]
+key = "ARGOCD_PROJECT"
+description = "Optional Argo CD project filter."
+required = false
+
+[[env]]
+key = "ARGOCD_SELECTOR"
+description = "Optional Kubernetes label selector for application list calls."
+required = false
+
+[[env]]
+key = "ARGOCD_APP_NAMESPACE"
+description = "Optional application namespace for any-namespace Argo CD installations."
+required = false
+
+[[env]]
+key = "ARGOCD_QUERY"
+description = "Optional local text query applied to list calls."
+required = false
